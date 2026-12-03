@@ -39,8 +39,10 @@ class CustomFileReader {
      */
     int howManyWordsInFile()throws FileNotFoundException {
         try (Scanner scanner = new Scanner(
-                new java.io.File(path),
-                java.nio.charset.StandardCharsets.UTF_8.name()
+                new java.io.InputStreamReader(
+                        new java.io.FileInputStream(path),
+                        java.nio.charset.StandardCharsets.UTF_8
+                )
         ).useLocale(java.util.Locale.US)) {
             count = 0;
 
@@ -63,8 +65,10 @@ class CustomFileReader {
         String returnWord = "";
 
         try (Scanner scanner = new Scanner(
-                new java.io.File(path),
-                java.nio.charset.StandardCharsets.UTF_8.name()
+                new java.io.InputStreamReader(
+                        new java.io.FileInputStream(path),
+                        java.nio.charset.StandardCharsets.UTF_8
+                )
         ).useLocale(java.util.Locale.US)) {
             for (int i = 0; i < index; i++) {
                 returnWord = scanner.next();
@@ -82,8 +86,10 @@ class CustomFileReader {
      */
     void findNewWord(final CharSequence letter) throws FileNotFoundException {
         try (Scanner scanner = new Scanner(
-                new java.io.File(path),
-                java.nio.charset.StandardCharsets.UTF_8.name()
+                new java.io.InputStreamReader(
+                        new java.io.FileInputStream(path),
+                        java.nio.charset.StandardCharsets.UTF_8
+                )
         ).useLocale(java.util.Locale.US)) {
             String word = scanner.next();
 
