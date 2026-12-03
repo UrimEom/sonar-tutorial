@@ -1,11 +1,16 @@
 package edu.byu.cs.sonar;
 
+import java.io.FileNotFoundException;
+
 /**
  * This program has the same functionality of last week's program.
  * The only changes are in comments, the three @Override functions,
  * a few extra getters, and the use of a String instead of a List
  * for our sentence we create.
  */
+// A console program that prints to System.out
+@SuppressWarnings({"squid:S106", "squid:S1148"})
+
 class Main {
     /**
      * This program will take four arguments.
@@ -15,6 +20,7 @@ class Main {
      * @param args listed above
      */
     public static void main(final String[] args) {
+      try {
         final CustomFileReader reader1 = new CustomFileReader(args[0]);
         final CustomFileReader reader2 = new CustomFileReader(args[1]);
         final CustomFileReader reader3 = new CustomFileReader(args[2]);
@@ -32,5 +38,8 @@ class Main {
         reader1.setNewSentence(sentenceForReader1);
 
         System.out.println(reader1.getNewSentence());
+      } catch (FileNotFoundException e) {
+        System.err.println("Unable to read a file: " + e.getMessage());
+      }
     }
 }
