@@ -43,4 +43,42 @@ class CustomFileReaderTest {
         sut.setNewSentence(betterSentence);
         assertEquals(betterSentence, sut.getNewSentence());
     }
+
+    @Test
+    void testReadersWithSameValuesAreEqual() {
+        CustomFileReader other = new CustomFileReader("readMe1.txt");
+
+        assertEquals(sut, other);
+    }
+
+    @Test
+    void testReadersWithDifferentPathsAreNotEqual() {
+        CustomFileReader other = new CustomFileReader("readMe2.txt");
+
+        assertNotEquals(sut, other);
+    }
+
+    @Test
+    void testReadersWithDifferentSentencesAreNotEqual() {
+        CustomFileReader other = new CustomFileReader("readMe1.txt");
+        other.setNewSentence("Different sentence");
+
+        assertNotEquals(sut, other);
+    }
+
+    @Test
+    void testReadersWithDifferentCountsAreNotEqual() throws FileNotFoundException {
+        CustomFileReader other = new CustomFileReader("readMe1.txt");
+        other.howManyWordsInFile();
+
+        assertNotEquals(sut, other);
+    }
+
+    @Test
+    void testToStringAfterCountingWords() throws FileNotFoundException {
+        sut.howManyWordsInFile();
+        sut.setNewSentence("Hello");
+
+        assertEquals("Hello 4", sut.toString());
+    }
 }
