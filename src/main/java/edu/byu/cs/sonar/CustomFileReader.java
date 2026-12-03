@@ -32,20 +32,16 @@ class CustomFileReader {
         count = 0;
     }
 
-    private Scanner createScanner() throws FileNotFoundException {
-        return new Scanner(
-                new java.io.File(path),
-                java.nio.charset.StandardCharsets.UTF_8.name()
-        ).useLocale(java.util.Locale.US);
-    }
-
     /**
      * This will find how many words are in the text file provided
      *
      * @return how many words in the file
      */
     int howManyWordsInFile()throws FileNotFoundException {
-        try (Scanner scanner = createScanner()) {
+        try (Scanner scanner = new Scanner(
+                new java.io.File(path),
+                java.nio.charset.StandardCharsets.UTF_8.name()
+        ).useLocale(java.util.Locale.US)) {
             count = 0;
 
             while (scanner.hasNext()) {
@@ -66,7 +62,10 @@ class CustomFileReader {
     String returnThatWord(final int index) throws FileNotFoundException {
         String returnWord = "";
 
-        try (Scanner scanner = createScanner()) {
+        try (Scanner scanner = new Scanner(
+                new java.io.File(path),
+                java.nio.charset.StandardCharsets.UTF_8.name()
+        ).useLocale(java.util.Locale.US)) {
             for (int i = 0; i < index; i++) {
                 returnWord = scanner.next();
             }
@@ -82,7 +81,10 @@ class CustomFileReader {
      * @param letter eventually will be the character we are looking for in the word
      */
     void findNewWord(final CharSequence letter) throws FileNotFoundException {
-        try (Scanner scanner = createScanner()) {
+        try (Scanner scanner = new Scanner(
+                new java.io.File(path),
+                java.nio.charset.StandardCharsets.UTF_8.name()
+        ).useLocale(java.util.Locale.US)) {
             String word = scanner.next();
 
             while (!word.contains(letter)) {
